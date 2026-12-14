@@ -117,7 +117,7 @@
 
     var html = '';
     html += '<section class="hero">' +
-      '<div class="mark">ASEEL EC</div>' +
+      '<div class="mark"><img src="img/logo-plate.png" alt="ASEEL EC"/></div>' +
       '<h1>' + esc(A.CLUB.name) + '</h1>' +
       '<p>تأسس في ' + esc(A.fmtDate(A.CLUB.founded)) + ' — المؤسس: ' + esc(A.CLUB.founder) + '</p>' +
       '<div class="hero-chips">' + A.arr(d.games).map(function (g) { return '<span>' + esc(g.name) + '</span>'; }).join('') + '</div>' +
@@ -486,7 +486,7 @@
     var s = A.db().settings;
     var html = pageHead('عن النادي', 'الهوية والرؤية');
     html += '<section class="card">' +
-      '<div class="card-row" style="margin-bottom:12px"><div class="thumb thumb-lg" style="display:flex;align-items:center;justify-content:center;font-weight:800;color:#317F45;font-size:13px">ASEEL<br>EC</div>' +
+      '<div class="card-row" style="margin-bottom:12px"><img class="about-logo" src="img/logo-plate.png" alt="ASEEL EC"/>' +
       '<div class="grow"><h2 style="margin:0;font-size:17px">' + esc(A.CLUB.name) + '</h2>' +
       '<p class="item-sub">' + esc(A.CLUB.latin) + '</p></div></div>' +
       '<p class="item-sub">المؤسس: ' + esc(A.CLUB.founder) + '</p>' +
