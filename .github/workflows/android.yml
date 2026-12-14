@@ -1,0 +1,65 @@
+name: Android APK
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Validate bundled web app
+        run: |
+          set -e
+          test -f app/src/main/assets/www/index.html
+          test -f app/src/main/assets/www/css/app.css
+          for f in app/src/main/assets/www/js/*.js; do
+            node --check "$f"
+            echo "syntax ok: $f"
+          done
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
+      - name: Build debug APK
+        run: gradle assembleDebug --no-daemon --stacktrace
+
+      - name: Prepare release asset
+        run: |
+          set -e
+          mkdir -p dist
+          cp app/build/outputs/apk/debug/app-debug.apk dist/aseel-ec-1.0.0.apk
+          ls -lh dist
+
+      - name: Publish APK as release asset
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.0
+          name: ASEEL EC — الإصدار 1.0.0
+          body: |
+            تطبيق نادي أصيل للرياضات الإلكترونية (ASEEL EC)
+
+            - الإصدار: 1.0.0
+            - ملف APK موقّع بمفتاح التصحيح (Debug) — يُثبَّت مباشرة على أندرويد 8.0 وأحدث
+            - التطبيق يعمل دون اتصال، والبيانات تُحفظ على الجهاز نفسه
+
+            طريقة التثبيت: نزّل الملف من هذه الصفحة، افتحه، وإن ظهر تحذير فاسمح بـ«تثبيت التطبيقات من مصادر غير معروفة» لمتصفحك أو لمدير الملفات.
+          files: dist/aseel-ec-1.0.0.apk
+          fail_on_unmatched_files: true
+          draft: false
