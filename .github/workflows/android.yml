@@ -21,6 +21,10 @@ jobs:
           set -e
           test -f app/src/main/assets/www/index.html
           test -f app/src/main/assets/www/css/app.css
+          test -f app/src/main/assets/www/img/logo-plate.png
+          test -f app/src/main/res/mipmap-xxxhdpi/ic_launcher.png
+          test -f app/src/main/res/drawable-xxxhdpi/ic_launcher_foreground.png
+          test -f app/src/main/res/drawable/splash_bg.xml
           for f in app/src/main/assets/www/js/*.js; do
             node --check "$f"
             echo "syntax ok: $f"
@@ -40,26 +44,31 @@ jobs:
       - name: Build debug APK
         run: gradle assembleDebug --no-daemon --stacktrace
 
-      - name: Prepare release asset
+      - name: Prepare release assets
         run: |
           set -e
           mkdir -p dist
-          cp app/build/outputs/apk/debug/app-debug.apk dist/aseel-ec-1.0.0.apk
+          cp app/build/outputs/apk/debug/app-debug.apk dist/aseel-ec-1.0.1.apk
+          cp store/icon-512.png dist/icon-512.png
           ls -lh dist
 
       - name: Publish APK as release asset
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.0
-          name: ASEEL EC — الإصدار 1.0.0
+          tag_name: v1.0.1
+          name: ASEEL EC — الإصدار 1.0.1
           body: |
             تطبيق نادي أصيل للرياضات الإلكترونية (ASEEL EC)
 
-            - الإصدار: 1.0.0
-            - ملف APK موقّع بمفتاح التصحيح (Debug) — يُثبَّت مباشرة على أندرويد 8.0 وأحدث
+            - الإصدار: 1.0.1 (versionCode 2)
+            - شعار النادي الرسمي أصبح داخل التطبيق: الترويسة، القائمة الجانبية، التذييل، صفحة الغلاف، صفحة «عن النادي»، وشاشة البداية
+            - أيقونة تطبيق جديدة من الشعار نفسه (أيقونة تكيّفية على أندرويد 8 وأحدث، خلفية فحمية #0B0F0D) + أيقونة 512 بكسل في المرفقات
+            - ملف APK موقّع بمفتاح التصحيح — يُثبَّت مباشرة على أندرويد 8.0 وأحدث
             - التطبيق يعمل دون اتصال، والبيانات تُحفظ على الجهاز نفسه
 
-            طريقة التثبيت: نزّل الملف من هذه الصفحة، افتحه، وإن ظهر تحذير فاسمح بـ«تثبيت التطبيقات من مصادر غير معروفة» لمتصفحك أو لمدير الملفات.
-          files: dist/aseel-ec-1.0.0.apk
+            طريقة التثبيت: نزّل الملف من هذه الصفحة، افتحه، وإن ظهر تحذير فاسمح بـ«تثبيت التطبيقات من مصادر غير معروفة» للمتصفح أو لمدير الملفات.
+          files: |
+            dist/aseel-ec-1.0.1.apk
+            dist/icon-512.png
           fail_on_unmatched_files: true
           draft: false
