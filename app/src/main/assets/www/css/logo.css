@@ -1,0 +1,8 @@
+/* شعار النادي الرسمي (ASEEL) — ملف مستقل ليبقى app.css كما هو.
+   الصورة خلفية فحمية والشعار نفسه، والحواف المستديرة من CSS. */
+.brand-logo{height:26px;width:auto;display:block;border-radius:7px}
+.footer-logo{height:32px;margin:0 auto}
+.drawer-head .brand-logo{height:28px}
+.hero .mark{opacity:1}
+.hero .mark img{height:30px;width:auto;display:block;border-radius:8px}
+.about-logo{height:44px;width:auto;border-radius:10px;flex:0 0 auto}

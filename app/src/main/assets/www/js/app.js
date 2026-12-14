@@ -64,7 +64,7 @@
   ];
 
   function buildDrawer() {
-    var h = '<div class="drawer-head"><span class="brand-mark">ASEEL EC</span>' +
+    var h = '<div class="drawer-head"><img class="brand-logo" src="img/logo-plate.png" alt="ASEEL EC"/>' +
       '<button type="button" class="icon-btn" data-act="drawer-close" aria-label="إغلاق">✕</button></div>';
     h += NAV.map(function (n) {
       return '<a class="drawer-link" data-nav="' + n[0] + '" href="' + n[0] + '">' + A.esc(n[1]) + '</a>';
