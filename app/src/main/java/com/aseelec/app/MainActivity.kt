@@ -161,7 +161,7 @@ class MainActivity : Activity() {
                     val clip = data.clipData
                     val single = data.data
                     if (clip != null) {
-                        for (index in 0 until clip.count) {
+                        for (index in 0 until clip.itemCount) {
                             val item = clip.getItemAt(index).uri
                             if (item != null) picked.add(item)
                         }
